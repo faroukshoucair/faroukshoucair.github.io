@@ -5,8 +5,9 @@ import ContactLinks from '../components/ContactLinks.astro';
 import { favicon } from '../favicon';
 import { site, url } from '../site';
 
-interface Props { title?: string; description?: string; image?: string }
-const { title, description = site.description, image } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; largeImage?: boolean; hidden?: boolean; about?: object }
+// hidden keeps a page out of search results. about is a description of the page for search engines (schema.org).
+const { title, description = site.description, image, largeImage = true, hidden = false, about } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Robotics & AI`;
 const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
 ---
@@ -21,8 +22,17 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     {image && Astro.site && <meta property="og:image" content={new URL(image, Astro.site)} />}
-    {image && <meta name="twitter:card" content="summary_large_image" />}
-    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:site_name" content={site.name} />
+    {image && <meta name="twitter:card" content={largeImage ? 'summary_large_image' : 'summary'} />}
+    {hidden ? <meta name="robots" content="noindex" /> : canonical && (
+      <Fragment>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+        <link rel="sitemap" href={url('sitemap-index.xml')} />
+      </Fragment>
+    )}
+    {site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
+    {about && <script is:inline type="application/ld+json" set:html={JSON.stringify(about).replace(/</g, '\\u003c')} />}
     {favicon && <link rel="icon" type={favicon.type} href={url(favicon.path)} />}
   </head>
   <body>

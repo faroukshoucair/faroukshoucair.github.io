@@ -4,7 +4,9 @@ export const site = {
   // The sentence under your name on the home page.
   intro: "Junior Computer Engineering student at UT Dallas building robots and the software that runs them. Looking for a summer 2027 internship in embedded software, robotics or AI.",
   // Shown in Google results and link previews.
-  description: 'Robotics projects by Farouk Shoucair.',
+  description: 'Farouk Shoucair is a Computer Engineering student at The University of Texas at Dallas who builds robots and the software that runs them. See projects, resume and contact details.',
+  // The code Google Search Console gives you to prove the site is yours (only the part inside content="...").
+  googleVerification: '',
 
   // The About section: one string per paragraph.
   about: [

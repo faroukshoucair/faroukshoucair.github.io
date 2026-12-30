@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Arm from '../components/Arm.astro';
 import ContactLinks from '../components/ContactLinks.astro';
@@ -8,11 +8,32 @@ import SkillBox from '../components/SkillBox.astro';
 import School from '../components/School.astro';
 import { pick, profilePhoto } from '../images';
 import { getProjects } from '../projects';
-import { site } from '../site';
+import { site, url } from '../site';
 const projects = await getProjects();
 const skills = site.skills.filter(({ items }) => items);
+const portrait = await getImage({ src: profilePhoto, width: 800, height: 800, fit: 'cover', format: 'jpg' });
+
+// Tells Google that this page is about you, and that the GitHub and LinkedIn profiles are yours too.
+const home = new URL(url(), Astro.site ?? Astro.url).href;
+const about = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: home,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${home}#person`,
+    name: site.name,
+    url: home,
+    image: new URL(portrait.src, home).href,
+    description: site.description,
+    affiliation: { '@type': 'CollegeOrUniversity', name: site.schools[0].name },
+    alumniOf: site.schools.slice(1).map(({ name }) => ({ '@type': 'CollegeOrUniversity', name })),
+    knowsAbout: ['Robotics', 'Embedded systems', 'Artificial intelligence'],
+    sameAs: [site.github, site.linkedin].filter(Boolean),
+  },
+};
 ---
-<Base>
+<Base image={portrait.src} largeImage={false} about={about}>
   <section class="hero">
     <div class="wrap">
       <div class="intro">
