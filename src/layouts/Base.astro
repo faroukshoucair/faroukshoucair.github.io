@@ -27,7 +27,7 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header spotlit">
+    <header class="site-header">
       <div class="wrap">
         <a class="home" href={url()}>{site.name}</a>
         <nav aria-label="Main">
@@ -45,8 +45,6 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     </footer>
     <script>
       import { magnetise } from '../magnetic';
-      import { followWithSpotlight } from '../spotlight';
-      followWithSpotlight();
       magnetise(document.querySelectorAll<HTMLElement>('a.lift'));
 
       // Links to other sites and PDFs open in a new tab. Links within this site don't.

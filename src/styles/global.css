@@ -10,9 +10,6 @@
   --rule: light-dark(#c9d0d5, #3d454c);
   --box: light-dark(#fff, #1f2428);
   --shadow: 0 2px 10px light-dark(rgb(21 24 27 / .12), rgb(0 0 0 / .4));
-  --spot-size: 380px; /* cursor spotlight: radius, then its color on the page and on green */
-  --spot: light-dark(rgb(30 170 135 / .15), rgb(94 200 175 / .16));
-  --spot-on-signal: rgb(190 255 235 / .2);
   --shadow-lifted: 0 16px 36px light-dark(rgb(21 24 27 / .22), rgb(0 0 0 / .65));
 }
 
@@ -31,7 +28,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem 1rem; background: var(--paper); color: var(--ink); }
 
-.site-header { background-color: var(--signal); color: var(--on-signal); }
+.site-header { background: var(--signal); color: var(--on-signal); }
 .site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-block: 1rem; }
 .site-header a { text-decoration: none; }
 .site-header a:hover { text-decoration: underline; }
@@ -60,20 +57,6 @@ a { color: inherit; text-underline-offset: .2em; }
 .prose table { display: block; overflow-x: auto; border-collapse: collapse; }
 .prose :is(th, td) { padding: .5rem 1.25rem .5rem 0; border-bottom: 1px solid var(--rule); text-align: left; }
 figcaption { color: var(--muted); font-size: .9375rem; margin-top: .5rem; }
-
-/* Cursor spotlight. src/spotlight.ts moves it and fades it in and out. It sits behind text and boxes. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  body::before {
-    content: ''; position: fixed; z-index: -1; left: 0; top: 0; pointer-events: none;
-    width: calc(2 * var(--spot-size)); height: calc(2 * var(--spot-size)); margin: calc(-1 * var(--spot-size)) 0 0 calc(-1 * var(--spot-size));
-    background: radial-gradient(closest-side, var(--spot), transparent);
-    opacity: var(--spot-on, 0); transform: translate(var(--spot-x, 0), var(--spot-y, 0));
-  }
-  .spotlit {
-    background-image: radial-gradient(circle var(--spot-size) at var(--spot-x, 0) var(--spot-y, 0), rgb(from var(--spot-on-signal) r g b / calc(alpha * var(--spot-on, 0))), transparent);
-    background-attachment: fixed;
-  }
-}
 
 /* Boxes, and the motion shared by boxes and buttons */
 .box { background: var(--box); border-radius: 12px; box-shadow: var(--shadow); }

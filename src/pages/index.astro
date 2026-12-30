@@ -13,7 +13,7 @@ const projects = await getProjects();
 const skills = site.skills.filter(({ items }) => items);
 ---
 <Base>
-  <section class="hero spotlit">
+  <section class="hero">
     <div class="wrap">
       <div class="intro">
         <Image class="photo" src={profilePhoto} alt={site.name} width={184} height={184} fit="cover" densities={[1, 2]} loading="eager" />
@@ -54,7 +54,7 @@ const skills = site.skills.filter(({ items }) => items);
 </Base>
 
 <style>
-  .hero { background-color: var(--signal); color: var(--on-signal); overflow: hidden; }
+  .hero { background: var(--signal); color: var(--on-signal); overflow: hidden; }
   .hero .wrap { display: grid; gap: 2rem; align-items: end; }
   .intro { padding-top: 2.5rem; }
   .intro p { margin-block: 1.25rem 2rem; font-size: 1.25rem; max-width: 34ch; }
