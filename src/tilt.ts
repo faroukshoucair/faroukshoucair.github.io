@@ -1,5 +1,5 @@
 // Project cards lean gently with the mouse.
-const MAX_TILT = 2; // degrees at the edge of a card
+const MAX_TILT = 3; // degrees at the edge of a card
 
 export function tiltWithMouse(cards: Iterable<HTMLElement>) {
   // Only for a real mouse or trackpad, and not for people who prefer less motion.
