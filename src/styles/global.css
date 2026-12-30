@@ -15,7 +15,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.75rem; -webkit-text-size-adjust: 100%; }
 body { background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 'Archivo Variable', system-ui, sans-serif; }
 h1, h2, h3 { font-weight: 750; font-stretch: 115%; line-height: 1.15; text-wrap: balance; overflow-wrap: break-word; }
 h1 { letter-spacing: -.02em; }
@@ -26,10 +26,13 @@ a { color: inherit; text-underline-offset: .2em; }
 .wrap { width: min(100% - 2.5rem, 1120px); margin-inline: auto; }
 .section { padding-block: 4.5rem 1rem; }
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem 1rem; background: var(--paper); color: var(--ink); }
+.skip:focus { left: 1rem; top: 1rem; z-index: 11; padding: .5rem 1rem; background: var(--paper); color: var(--ink); }
 
-.site-header { background: var(--signal); color: var(--on-signal); }
-.site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-block: 1rem; }
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--signal); color: var(--on-signal); transition: background-color .3s, box-shadow .3s, margin .3s; }
+/* The margin grows as the menu shrinks, so the page below never jumps. */
+.site-header.scrolled { margin-bottom: .9rem; background: color-mix(in srgb, var(--signal) 85%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); box-shadow: 0 1px 0 rgb(255 255 255 / .14), 0 6px 20px rgb(0 0 0 / .16); }
+.site-header.scrolled .wrap { padding-block: .55rem; }
+.site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-block: 1rem; transition: padding .3s; }
 .site-header a { text-decoration: none; }
 .site-header a:hover { text-decoration: underline; }
 .site-header nav { display: flex; gap: 1.5rem; }
@@ -67,12 +70,14 @@ figcaption { color: var(--muted); font-size: .9375rem; margin-top: .5rem; }
   a.lift:hover { scale: 1.07; }
 }
 
-/* Boxes rise into place as you scroll to them, in browsers that support it */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal { animation: reveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-    @keyframes reveal { from { opacity: 0; translate: 0 40px; } }
-  }
+/* Sections, boxes and cards fade in from below as you reach them. src/reveal.ts sets these classes. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .waiting { opacity: 0; }
+  .revealed { animation: reveal .8s cubic-bezier(.2, .7, .2, 1) backwards; }
+  @keyframes reveal { from { opacity: 0; translate: 0 36px; } }
 }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .site-header, .site-header .wrap { transition: none; }
+}

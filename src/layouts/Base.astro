@@ -40,12 +40,22 @@ const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
     </header>
     <main id="main"><slot /></main>
     <footer id="contact" class="wrap section contact">
-      <h2>Contact</h2>
-      <ContactLinks showEmail />
+      <h2 class="reveal">Contact</h2>
+      <div class="reveal"><ContactLinks showEmail /></div>
     </footer>
     <script>
       import { magnetise } from '../magnetic';
+      import { revealOnScroll } from '../reveal';
+      import { tiltWithMouse } from '../tilt';
       magnetise(document.querySelectorAll<HTMLElement>('a.lift'));
+      tiltWithMouse(document.querySelectorAll<HTMLElement>('.card'));
+      revealOnScroll(document.querySelectorAll<HTMLElement>('.reveal'));
+
+      // Once the page has scrolled a little, the menu shrinks and turns to frosted glass.
+      const header = document.querySelector('.site-header')!;
+      const updateHeader = () => header.classList.toggle('scrolled', scrollY > 60);
+      addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
 
       // Links to other sites and PDFs open in a new tab. Links within this site don't.
       for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
