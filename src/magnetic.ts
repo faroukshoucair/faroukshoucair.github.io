@@ -1,6 +1,6 @@
 // Buttons lean toward the pointer as it gets close, like magnets.
-const REACH = 80; // how close the pointer has to be, in pixels
-const MAX_PULL = 10; // the furthest a button moves, in pixels
+const REACH = 50; // how close the pointer has to be, in pixels
+const MAX_PULL = 4; // the furthest a button moves, in pixels
 
 export function magnetise(elements: Iterable<HTMLElement>) {
   // Only for a real mouse or trackpad, and not for people who prefer less motion.
@@ -31,12 +31,12 @@ export function magnetise(elements: Iterable<HTMLElement>) {
         const x = pointer.x - centerX;
         const y = pointer.y - centerY;
         const length = Math.hypot(x, y) || 1;
-        const pull = Math.min(length * 0.35, MAX_PULL) * (1 - distance / REACH);
+        const pull = Math.min(length * 0.12, MAX_PULL) * (1 - distance / REACH);
         targetX = (x / length) * pull;
         targetY = (y / length) * pull;
       }
-      button.x += (targetX - button.x) * 0.18;
-      button.y += (targetY - button.y) * 0.18;
+      button.x += (targetX - button.x) * 0.1;
+      button.y += (targetY - button.y) * 0.1;
       if (Math.hypot(targetX - button.x, targetY - button.y) < 0.05) {
         button.x = targetX;
         button.y = targetY;
