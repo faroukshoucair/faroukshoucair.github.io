@@ -23,7 +23,7 @@ export const site = {
       photoAlt: 'The University of Texas at Dallas logo image',
       degree: 'Computer Engineering',
       graduation: 'December 2028',
-      gpa: '4.0/4.0',
+      gpa: '4.0 / 4.0',
       coursework: 'Data Structures & Algorithms, Digital Systems, Circuit Analysis, Linear Algebra, Probability & Statistics',
       honors: [
         "Dean's List (Spring 2026)",
@@ -37,7 +37,7 @@ export const site = {
       photoAlt: 'Collin College',
       degree: 'Associate of Science',
       graduation: 'August 2026',
-      gpa: '4.0/4.0',
+      gpa: '4.0 / 4.0',
       coursework: '',
       honors: [
         "President's List (Spring 2024, Fall 2024, Spring 2025)",
