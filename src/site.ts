@@ -10,10 +10,10 @@ export const site = {
 
   // The About section: one string per paragraph.
   about: [
-  "I'm a junior Computer Engineering student at The University of Texas at Dallas, graduating in 2028. I like working where software meets hardware, and I'm especially interested in embodied AI: robots that can sense, learn and act in the physical world.",
-  "Most recently, I built a 5-degree-of-freedom robotic hand that mirrors my own hand movements, using MediaPipe hand tracking and an Arduino Uno driving five servos. I'm now working on a simulated humanoid robot that keeps walking even when one of its motors fails, and a robotic hand controlled by WiFi signals instead of a camera.",
-  "Next semester, I'm joining a Texas Instruments-funded lab to research WiFi sensing. I'm looking for a summer 2027 internship in embedded, robotics or AI software.",
-],
+    "I'm a junior Computer Engineering student at The University of Texas at Dallas, graduating in 2028. I like working where software meets hardware, and I'm especially interested in embodied AI: robots that can sense, learn and act in the physical world.",
+    "Most recently, I built a 5-degree-of-freedom robotic hand that mirrors my own hand movements, using MediaPipe hand tracking and an Arduino Uno driving five servos. I'm now working on a simulated humanoid robot that keeps walking even when one of its motors fails, and a robotic hand controlled by WiFi signals instead of a camera.",
+    "Next semester, I'm joining a Texas Instruments-funded lab to research WiFi sensing. I'm looking for a summer 2027 internship in embedded, robotics or AI software.",
+  ],
   // Leave a row as '' to hide it, or honors as [] to hide that list.
   // Each photo is a picture in src/assets named after `photo`, such as collin.png.
   schools: [
@@ -23,8 +23,8 @@ export const site = {
       photoAlt: 'The University of Texas at Dallas logo image',
       degree: 'Computer Engineering',
       graduation: 'December 2028',
-      gpa: '4.0',
-      coursework: 'Data Structures & Algorithms, Circuit Analysis, Linear Algebra',
+      gpa: '4.0/4.0',
+      coursework: 'Data Structures & Algorithms, Digital Systems, Circuit Analysis, Linear Algebra, Probability & Statistics',
       honors: [
         "Dean's List (Spring 2026)",
         'Level 1 Comet Transfer Scholarship',
@@ -36,8 +36,8 @@ export const site = {
       name: 'Collin College',
       photoAlt: 'Collin College',
       degree: 'Associate of Science',
-      graduation: 'December 2025',
-      gpa: '4.0',
+      graduation: 'August 2026',
+      gpa: '4.0/4.0',
       coursework: '',
       honors: [
         "President's List (Spring 2024, Fall 2024, Spring 2025)",
@@ -47,11 +47,11 @@ export const site = {
   ],
   // Icons to choose from: code, robot, chip, tools.
   skills: [
-  { icon: 'code', area: 'Languages', items: 'Python, C++, Java, JavaScript, HTML/CSS' },
-  { icon: 'robot', area: 'Robotics & AI', items: 'ROS 2, Gazebo, MediaPipe, OpenCV' },
-  { icon: 'chip', area: 'Hardware', items: 'Arduino, ESP32, servo motors' },
-  { icon: 'tools', area: 'Developer Tools', items: 'Git, Linux, MATLAB, VS Code' },
-],
+    { icon: 'code', area: 'Languages', items: 'Python, C++, Java, JavaScript, HTML/CSS' },
+    { icon: 'robot', area: 'Robotics & AI', items: 'ROS 2, Gazebo, MediaPipe, OpenCV' },
+    { icon: 'chip', area: 'Hardware', items: 'Arduino, ESP32, servo motors' },
+    { icon: 'tools', area: 'Developer Tools', items: 'Git, Linux, MATLAB, VS Code' },
+  ],
 
   email: 'shoucair.farouk@gmail.com',
   github: 'https://github.com/faroukshoucair',
