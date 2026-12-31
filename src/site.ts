@@ -55,7 +55,7 @@ export const site = {
 
   email: 'shoucair.farouk@gmail.com',
   github: 'https://github.com/faroukshoucair',
-  linkedin: 'https://www.linkedin.com/in/farouk-shoucair-84a678342',
+  linkedin: 'https://www.linkedin.com/in/farouk-shoucair',
   // The PDF's file name in the public folder.
   resume: 'Farouk-Shoucair-Resume.pdf',
 };
